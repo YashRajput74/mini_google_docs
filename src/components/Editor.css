@@ -248,20 +248,6 @@
   text-align: right;
 }
 
-.two-col {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-}
-
-.two-col .left,
-.two-col .right {
-  flex: 1;
-  min-width: 0;
-  padding: 0.25rem;
-  border: 1px dashed #ccc;
-}
 
 /* Responsive design */
 @media (max-width: 768px) {

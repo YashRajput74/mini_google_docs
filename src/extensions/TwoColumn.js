@@ -4,7 +4,8 @@ export const TwoColumn = Node.create({
   name: "twoColumn",
 
   group: "block",
-  content: "inline*", // still needed so the node can contain text
+  content: "inline*",
+
   defining: true,
 
   addAttributes() {
@@ -21,17 +22,14 @@ export const TwoColumn = Node.create({
   renderHTML({ HTMLAttributes }) {
     return [
       "div",
-      mergeAttributes(HTMLAttributes, {
-        "data-type": "two-column",
-        class: "two-col",
-      }),
+      mergeAttributes(HTMLAttributes, { "data-type": "two-column", class: "two-col" }),
       ["span", { class: "left" }, HTMLAttributes.left || ""],
       ["span", { class: "right" }, HTMLAttributes.right || ""],
     ]
   },
 
   addNodeView() {
-    return ({ node, updateAttributes }) => {
+    return ({ node }) => {
       const dom = document.createElement("div")
       dom.classList.add("two-col")
 
@@ -45,13 +43,12 @@ export const TwoColumn = Node.create({
       right.contentEditable = "true"
       right.innerText = node.attrs.right || ""
 
-      // Sync changes back into Tiptap’s state
+      // Sync back to document state
       left.addEventListener("input", () => {
-        updateAttributes({ left: left.innerText })
+        node.attrs.left = left.innerText
       })
-
       right.addEventListener("input", () => {
-        updateAttributes({ right: right.innerText })
+        node.attrs.right = right.innerText
       })
 
       dom.append(left, right)

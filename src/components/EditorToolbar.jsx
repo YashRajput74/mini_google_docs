@@ -165,10 +165,9 @@ const EditorToolbar = ({ editor }) => {
           onClick={() =>
             editor.chain().focus().insertContent({
               type: "twoColumn",
-              attrs: { left: "", right: "" },
+              attrs: { left: "Left text", right: "Right text" },
             }).run()
           }
-
           className="toolbar-button"
           title="Two Column"
         >
